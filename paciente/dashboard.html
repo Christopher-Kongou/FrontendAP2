@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard do Paciente</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css"> <!-- Novo CSS para dashboards -->
+</head>
+
+<body>
+
+<div class="dashboard-container">
+    <header class="dashboard-header">
+        <h1>Bem-vindo(a), <span id="nomePaciente">Paciente</span></h1>
+        <button class="btn-sair" onclick="logout()">Sair</button>
+    </header>
+
+    <main class="dashboard-main">
+        <aside class="sidebar">
+            <button class="btn-action" onclick="carregarConsultas()">
+                Minhas Consultas
+            </button>
+            <button class="btn-action" id="btnNovaConsulta">
+                Marcar Nova Consulta
+            </button>
+            <!-- Botões de remarcar e cancelar serão dinâmicos na lista de consultas -->
+        </aside>
+
+        <section class="content-area">
+            <h2 id="contentTitle">Consultas Agendadas</h2>
+            <p id="mensagem" class="message-area"></p>
+
+            <div class="consultas-container">
+                <h3>Próximas Consultas</h3>
+                <div id="consultasFuturas" class="lista-consultas">
+                    <!-- Consultas futuras serão carregadas aqui -->
+                </div>
+
+                <h3>Consultas Anteriores</h3>
+                <div id="consultasPassadas" class="lista-consultas">
+                    <!-- Consultas passadas serão carregadas aqui -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Painel de Médicos Deslizante (Inferior Direito) -->
+    <div class="medicos-panel-toggle" onclick="togglePainelMedicos()">
+        <span id="toggleIcon">▲</span> Médicos
+    </div>
+    <div class="medicos-panel" id="painelMedicos">
+        <h3>Nossos Profissionais</h3>
+        <div id="listaMedicos">
+            <!-- Lista de médicos será carregada aqui -->
+        </div>
+    </div>
+
+</div>
+
+<!-- scripts importantes -->
+<script src="../js/auth.js"></script>
+<script src="../js/dashboard_paciente.js"></script>
+
+</body>
+</html>

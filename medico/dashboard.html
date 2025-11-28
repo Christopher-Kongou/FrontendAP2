@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard do Médico</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard_medico.css"> <!-- CSS específico para o médico -->
+</head>
+
+<body>
+
+<div class="dashboard-container">
+    <header class="dashboard-header">
+        <h1>Bem-vindo(a), <span id="nomeMedico">Médico(a)</span></h1>
+        <button class="btn-sair" onclick="logout()">Sair</button>
+    </header>
+
+    <main class="dashboard-main">
+        <aside class="sidebar">
+            <p>Especialidade: <span id="especialidadeMedico">...</span></p>
+            <hr>
+            <button class="btn-action" onclick="carregarAtendimentos('agendados')">
+                Consultas Agendadas
+            </button>
+            <button class="btn-action" onclick="carregarAtendimentos('anteriores')">
+                Consultas Anteriores
+            </button>
+            <button class="btn-action" onclick="reagendarConsulta()">
+                Remarcar Consulta
+            </button>
+            <!-- O botão de Cancelar será dinâmico na lista de atendimentos -->
+        </aside>
+
+        <section class="content-area">
+            <h2 id="contentTitle">Atendimentos de Hoje</h2>
+            <p id="mensagem" class="message-area"></p>
+
+            <div id="listaAtendimentos" class="lista-atendimentos">
+                <!-- Atendimentos serão carregados aqui -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Painel de Pacientes Deslizante (Novo) -->
+    <div class="panel-toggle" id="pacientesToggle" onclick="togglePainelPacientes()">
+        <span id="toggleIconPacientes">▲</span> Pacientes
+    </div>
+    <div class="slide-panel" id="painelPacientes">
+        <h3>Pacientes Agendados</h3>
+        <div id="listaPacientes">
+            <!-- Lista de pacientes será carregada aqui -->
+        </div>
+    </div>
+
+    <!-- Painel de Outros Profissionais Deslizante (Reutilizado) -->
+    <div class="panel-toggle" id="profissionaisToggle" onclick="togglePainelProfissionais()">
+        <span id="toggleIconProfissionais">▲</span> Outros Profissionais
+    </div>
+    <div class="slide-panel" id="painelProfissionais">
+        <h3>Outros Profissionais</h3>
+        <div id="listaProfissionais">
+            <!-- Lista de outros profissionais será carregada aqui -->
+        </div>
+    </div>
+
+</div>
+
+<!-- scripts importantes -->
+<script src="../js/auth.js"></script>
+<script src="../js/dashboard_medico.js"></script>
+
+</body>
+</html>
